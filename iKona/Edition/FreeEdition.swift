@@ -6,6 +6,8 @@ import SwiftUI
 @MainActor
 final class FreeEdition: AppEdition {
     let islandAppearances: [IslandAppearance] = [.default]
+    let aboutSupport = AboutSupport.donate
+    let offersUpdateDownload = true
     func contentProviders() -> [any IslandContentProvider] { [] }
     func settingsPanes() -> [SettingsPane] {
         UpcomingFeature.all.map { feature in

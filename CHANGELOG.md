@@ -7,6 +7,10 @@ Changes that people using iKona will notice, newest first. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Settings has an About pane: check for updates, links to the project, and ways to support iKona.
+
 ## [1.0.0-beta] - 2026-12-18
 
 The first beta. The app is signed but not notarized, so each version needs one Terminal command before

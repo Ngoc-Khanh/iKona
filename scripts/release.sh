@@ -59,8 +59,9 @@ app="$ARCHIVE/Products/Applications/iKona.app"
 [[ -d "$app" ]] || fail "the archive has no iKona.app."
 version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")
 build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Contents/Info.plist")
+channel=$(/usr/libexec/PlistBuddy -c 'Print :IKonaReleaseChannel' "$app/Contents/Info.plist" 2>/dev/null || echo "missing")
 
-echo "==> Signing iKona $version ($build) with \"$IDENTITY_NAME\""
+echo "==> Signing iKona $version ($build, channel $channel) with \"$IDENTITY_NAME\""
 mkdir -p "$DMG_ROOT"
 ditto "$app" "$DMG_ROOT/iKona.app"
 app="$DMG_ROOT/iKona.app"

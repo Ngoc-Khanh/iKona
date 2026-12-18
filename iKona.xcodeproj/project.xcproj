@@ -18,7 +18,21 @@
     },
   ],
   "files": [
-    { "kind": "folder", "path": "iKona", "target-membership": [ "iKona" ] },
+    {
+      "kind": "folder",
+      "path": "iKona",
+      "target-membership": [
+        "iKona",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "iKona",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    },
     { "kind": "group", "name": "Frameworks" },
     {
       "kind": "group",
@@ -79,6 +93,8 @@
         "ENABLE_APP_SANDBOX": "NO",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "IKONA_RELEASE_CHANNEL": "beta",
+        "INFOPLIST_FILE": "iKona/Info.plist",
         "INFOPLIST_KEY_LSUIElement": "YES",
         "INFOPLIST_KEY_NSAppleEventsUsageDescription": "iKona reads and changes shuffle and repeat in Music and Spotify.",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",

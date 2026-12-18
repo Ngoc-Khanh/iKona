@@ -61,6 +61,21 @@ struct ViewModelFactory {
         )
     }
 
+    func makeAboutSettingsViewModel(support: AboutSupport, offersDownload: Bool) -> AboutSettingsViewModel {
+        let bundle = Bundle.main
+        let channel = (bundle.object(forInfoDictionaryKey: "IKonaReleaseChannel") as? String)
+            .flatMap(ReleaseChannel.init(rawValue:)) ?? .stable
+        return AboutSettingsViewModel(
+            info: AboutInfo(
+                version: bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "",
+                build: bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
+                channel: channel, support: support, offersDownload: offersDownload
+            ),
+            checkForUpdatesUseCase: container.settings.checkForUpdatesUseCase,
+            copyTextUseCase: container.settings.copyTextUseCase
+        )
+    }
+
     func makeIslandSettingsViewModel() -> IslandSettingsViewModel {
         IslandSettingsViewModel(
             observeIslandPreferencesUseCase: container.island.observeIslandPreferencesUseCase,

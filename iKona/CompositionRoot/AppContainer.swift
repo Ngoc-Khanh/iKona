@@ -11,6 +11,8 @@ final class AppContainer {
     let islandWindowController: IslandWindowController
     let loginItemService: any LoginItemService
     let appRelauncher: any AppRelauncher
+    let releaseSource: any ReleaseSource
+    let pasteboard: any Pasteboard
     let nowPlayingSource: any NowPlayingSource
     let audioOutputSource: any AudioOutputSource
     let mediaKeySource: any MediaKeySource
@@ -29,6 +31,8 @@ final class AppContainer {
         )
         loginItemService = SMAppServiceLoginItemService()
         appRelauncher = NSWorkspaceAppRelauncher()
+        releaseSource = GitHubReleaseSource()
+        pasteboard = NSPasteboardWriter()
         nowPlayingSource = AppleEventsNowPlayingSource(
             wrapping: MediaRemoteNowPlayingSource(frameworksURL: Bundle.main.privateFrameworksURL)
         )
@@ -46,6 +50,8 @@ final class AppContainer {
         settings = SettingsUseCases(
             loginItemService: loginItemService,
             appRelauncher: appRelauncher,
+            releaseSource: releaseSource,
+            pasteboard: pasteboard,
             userDefaults: .standard
         )
         music = MusicUseCases(

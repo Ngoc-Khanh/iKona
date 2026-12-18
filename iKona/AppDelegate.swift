@@ -13,7 +13,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private static let musicLogger = Logger(subsystem: "dev.ngockhanh.iKona", category: "Music")
     private static let lockScreenLogger = Logger(subsystem: "dev.ngockhanh.iKona", category: "LockScreen")
     private static let batteryLogger = Logger(subsystem: "dev.ngockhanh.iKona", category: "Battery")
-    private static let paneIDs = ["general", "island", "music", "claude", "display", "sound", "battery", "airPods", "lockScreen"]
+    private static let paneIDs = [
+        "general", "island", "music", "claude", "display", "sound", "battery", "airPods", "lockScreen", "about",
+    ]
 
     private(set) lazy var container = AppContainer(glassRenderer: EditionFactory.makeGlassRenderer())
     private(set) lazy var edition = EditionFactory.makeEdition(container: container)
@@ -30,6 +32,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let musicViewModel = factory.makeMusicSettingsViewModel()
         let batterySettingsViewModel = factory.makeBatterySettingsViewModel()
         let lockScreenSettingsViewModel = factory.makeLockScreenSettingsViewModel()
+        let aboutViewModel = factory.makeAboutSettingsViewModel(
+            support: edition.aboutSupport, offersDownload: edition.offersUpdateDownload
+        )
         let freePanes = [
             SettingsPane(id: "general", title: GeneralSettingsView.title, icon: GeneralSettingsView.icon, tint: GeneralSettingsView.tint, group: .general) {
                 GeneralSettingsView(viewModel: generalViewModel)
@@ -45,6 +50,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             },
             SettingsPane(id: "lockScreen", title: LockScreenSettingsView.title, icon: LockScreenSettingsView.icon, tint: LockScreenSettingsView.tint, group: .activities) {
                 LockScreenSettingsView(viewModel: lockScreenSettingsViewModel)
+            },
+            SettingsPane(id: "about", title: AboutSettingsView.title, icon: AboutSettingsView.icon, tint: AboutSettingsView.tint, group: .about) {
+                AboutSettingsView(viewModel: aboutViewModel)
             },
         ]
         return (freePanes + edition.settingsPanes()).sorted { Self.paneOrder(of: $0) < Self.paneOrder(of: $1) }

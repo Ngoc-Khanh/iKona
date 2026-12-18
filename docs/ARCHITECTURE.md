@@ -12,7 +12,11 @@ helper. The App Sandbox is disabled for that helper: MediaRemote only answers Ap
 
 The project supports English (development) and Vietnamese (`vi`). Info.plist purpose strings are written
 in English in the build settings and translated in `iKona/InfoPlist.xcstrings`; the app's own strings live
-in the `IKonaPresentation` String Catalog.
+in the `IKonaPresentation` String Catalog. The `IKonaReleaseChannel` Info.plist key comes from the
+`IKONA_RELEASE_CHANNEL` build setting. If the value is missing or unrecognized, About uses `stable`.
+
+The app's only network call is to GitHub Releases when the user selects **Check for Updates** in
+Settings → About. The request uses no token and sends no app or user data.
 
 The package is organized by layer, then by feature. Arrows below point from a module to its dependency:
 

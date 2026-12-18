@@ -7,6 +7,10 @@ import SwiftUI
 protocol AppEdition: AnyObject {
     /// Expanded appearances this build can draw, in picker order, starting with `.default`.
     var islandAppearances: [IslandAppearance] { get }
+    /// What the About pane shows under support: a donation link or the edition's own message.
+    var aboutSupport: AboutSupport { get }
+    /// Whether About's "Download" may point at the public DMG.
+    var offersUpdateDownload: Bool { get }
     func contentProviders() -> [any IslandContentProvider]
     func settingsPanes() -> [SettingsPane]
     /// Menu bar items shown after the demo item.
