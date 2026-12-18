@@ -9,6 +9,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# The workflow only reads the code; it never writes to the repository.
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Build and test
@@ -19,7 +23,7 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Show toolchain
         run: |
@@ -33,4 +37,3 @@ jobs:
         run: >
           xcodebuild -project iKona.xcodeproj -scheme iKona -destination 'platform=macOS'
           -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-
