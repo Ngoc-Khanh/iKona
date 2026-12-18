@@ -222,8 +222,8 @@ certificate: the app's designated requirement names it, so macOS keeps Accessibi
 permissions across updates. To move to another Mac, copy both files into `~/.ikona/signing/` and run
 the script again.
 
-Set `IKONA_RELEASE_CHANNEL` to `stable` for a final release or `beta` for a pre-release in both Xcode
-projects when building both editions. `release.sh` prints the channel from the archived app.
+Set `IKONA_RELEASE_CHANNEL` to `stable` for a final release or `beta` for a pre-release in the project's
+build settings. `release.sh` prints the channel from the archived app.
 
 `release.sh` archives without signing, signs the embedded framework and then the app with the
 identity, checks the signature and designated requirement, and writes to `build/release/`:
