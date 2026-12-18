@@ -59,4 +59,11 @@ struct SettingsUseCasesTests {
         let failing = DefaultRelaunchAppUseCase(appRelauncher: SpyAppRelauncher(fails: true))
         await #expect(throws: AppSettingsError.relaunchFailed) { try await failing.execute() }
     }
+
+    @Test("copy text puts the text on the pasteboard")
+    func copyText() async throws {
+        let pasteboard = SpyPasteboard()
+        try await DefaultCopyTextUseCase(pasteboard: pasteboard).execute(CopyTextCommand(text: "iKona 1.0.0 (1)"))
+        #expect(await pasteboard.copiedTexts == ["iKona 1.0.0 (1)"])
+    }
 }

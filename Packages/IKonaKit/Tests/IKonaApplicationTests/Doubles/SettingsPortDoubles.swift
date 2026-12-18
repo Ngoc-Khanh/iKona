@@ -1,3 +1,4 @@
+import Foundation
 import IKonaDomain
 
 /// A login item whose status follows `setEnabled`, unless the test sets `statusAfterEnabling`
@@ -46,4 +47,19 @@ actor SpyAppRelauncher: AppRelauncher {
         callCount += 1
         if fails { throw AppSettingsError.relaunchFailed }
     }
+}
+
+struct StubReleaseSource: ReleaseSource {
+    var result: Result<[AppRelease], UpdateCheckError>
+    func releases() async throws -> [AppRelease] { try result.get() }
+}
+
+actor SpyPasteboard: Pasteboard {
+    private(set) var copiedTexts: [String] = []
+    func copy(_ text: String) { copiedTexts.append(text) }
+}
+
+func release(_ tag: String, prerelease: Bool = false) -> AppRelease {
+    let url = URL(string: "https://example.com/\(tag)")!
+    return AppRelease(version: AppVersion(tag)!, isPrerelease: prerelease, pageURL: url, downloadURL: nil)
 }
