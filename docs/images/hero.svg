@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320" role="img" aria-labelledby="title description">
+  <title id="title">Your notch has range</title>
+  <desc id="description">Three illustrated iKona features: Previous and Next feedback on opposite edges of the music island, example session and weekly readings in Claude Usage, and an AirPods connection notice with an example battery reading.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .ink { fill: #14233c; }
+    .muted { fill: #455a76; }
+    .label { fill: #f8faff; font-weight: 600; }
+    .detail { fill: #b8c7df; }
+    .digits { font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <clipPath id="paper"><rect width="880" height="320" rx="20"/></clipPath>
+    <linearGradient id="screen" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#2b4673"/><stop offset="1" stop-color="#1b2c48"/>
+    </linearGradient>
+    <linearGradient id="artwork" x2="1" y2="1">
+      <stop stop-color="#ffbc87"/><stop offset="1" stop-color="#e76955"/>
+    </linearGradient>
+    <g id="previousIcon" fill="#f8faff">
+      <path d="M3 2h2v12H3zM14 2v12L6 8z"/>
+    </g>
+    <g id="nextIcon"><use href="#previousIcon" transform="translate(16) scale(-1 1)"/></g>
+    <g id="musicCard">
+      <path fill="#000" d="M37 0h206v40c0 23-11 34-32 34H69c-21 0-32-11-32-34z"/>
+      <rect x="52" y="10" width="22" height="22" rx="5" fill="url(#artwork)"/>
+      <circle cx="64" cy="18" r="4" fill="#ffdbb2"/>
+      <path d="M54 28l8-8 5 4 5-2v8H54z" fill="#7d3a56"/>
+      <path d="M210 16v10m5-13v16m5-13v10m5-7v4" fill="none" stroke="#ffbc87" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="usageCard">
+      <path fill="#000" d="M24 0h232v100a20 20 0 0 1-20 20H44a20 20 0 0 1-20-20z"/>
+      <text class="label" x="44" y="41" font-size="16">Claude Usage</text>
+      <text class="detail" x="236" y="41" text-anchor="end" font-size="11">Example</text>
+      <g class="detail digits" font-size="13">
+        <text x="44" y="69">Session</text><text x="236" y="69" text-anchor="end">42%</text>
+        <text x="44" y="96">Weekly</text><text x="236" y="96" text-anchor="end">18%</text>
+      </g>
+      <path d="M104 65h92m-92 27h92" stroke="#30425d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M104 65h38.64m-38.64 27h16.56" stroke="#9ebfff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="airpodsCard">
+      <path fill="#000" d="M24 0h232v81a20 20 0 0 1-20 20H44a20 20 0 0 1-20-20z"/>
+      <g transform="translate(45 44)" fill="#f8faff">
+        <path d="M8 0a8 8 0 0 1 8 8v20a3 3 0 0 1-6 0V15a8 8 0 1 1-2-15z"/>
+        <path d="M29 0a8 8 0 1 1-2 15v13a3 3 0 0 1-6 0V8a8 8 0 0 1 8-8z"/>
+        <path d="M4 6h4m21 0h4" stroke="#52617b" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <text class="label" x="96" y="57" font-size="17">AirPods</text>
+      <text class="detail" x="96" y="77" font-size="13">Connected</text>
+      <circle cx="220" cy="61" r="18" fill="none" stroke="#30425d" stroke-width="2"/>
+      <circle cx="220" cy="61" r="18" fill="none" stroke="#9ebfff" stroke-width="2" pathLength="100" stroke-dasharray="86 14" transform="rotate(-90 220 61)"/>
+      <text class="label digits" x="220" y="65" font-size="10" text-anchor="middle">86%</text>
+    </g>
+    <g id="screenFrame">
+      <rect width="264" height="139" rx="12" fill="url(#screen)"/>
+      <path d="M0 95l56-24 61 16 62-30 85 31v39a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12z" fill="#95b7ec" opacity=".14"/>
+      <path d="M0 120l66-23 68 15 72-32 58 17v30a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12z" fill="#95b7ec" opacity=".14"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#paper)">
+    <rect width="880" height="320" fill="#e4edfb"/>
+    <g class="ink">
+      <text x="28" y="60" font-size="40" font-weight="600" letter-spacing="-1.7">Your notch has range</text>
+      <text class="muted" x="852" y="58" font-size="14" text-anchor="end">Illustrated demo · sample readings</text>
+    </g>
+    <g transform="translate(28 89)">
+      <use href="#screenFrame"/>
+      <g transform="translate(6) scale(.9)">
+        <use href="#musicCard"/>
+        <rect x="7" y="1" width="34" height="41" rx="10" fill="#000"/>
+        <rect x="239" y="1" width="34" height="41" rx="10" fill="#000"/>
+        <use href="#previousIcon" x="16" y="13"/><use href="#nextIcon" x="248" y="13"/>
+        <text class="label" x="140" y="56" font-size="14" text-anchor="middle">New track</text>
+      </g>
+      <text class="ink" y="172" font-size="20" font-weight="600">Previous / Next</text>
+      <text class="muted" y="194" font-size="14">Media-key feedback in Free</text>
+    </g>
+    <g transform="translate(308 89)">
+      <use href="#screenFrame"/>
+      <use href="#usageCard" transform="translate(6) scale(.9)"/>
+      <text class="ink" y="172" font-size="20" font-weight="600">Claude Usage</text>
+      <text class="muted" y="194" font-size="14">Pro · Off by default</text>
+    </g>
+    <g transform="translate(588 89)">
+      <use href="#screenFrame"/>
+      <use href="#airpodsCard" transform="translate(6) scale(.9)"/>
+      <text class="ink" y="172" font-size="20" font-weight="600">AirPods</text>
+      <text class="muted" y="194" font-size="14">Pro · Connection and battery</text>
+    </g>
+  </g>
+</svg>

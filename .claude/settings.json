@@ -1,0 +1,84 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "defaultMode": "auto",
+    "allow": [
+      "Search(*)",
+      "Bash(ls *)",
+      "Bash(tree *)",
+      "Bash(stat *)",
+      "Bash(file *)",
+      "Bash(du *)",
+      "Bash(df *)",
+      "Bash(realpath *)",
+      "Bash(readlink *)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(wc *)",
+      "Bash(grep *)",
+      "Bash(rg *)",
+      "Bash(sed -n *)",
+      "Bash(locate *)",
+      "Bash(md5sum *)",
+      "Bash(sha1sum *)",
+      "Bash(sha256sum *)",
+      "Bash(shasum *)",
+      "Bash(jq *)",
+      "Bash(cut *)",
+      "Bash(sort *)",
+      "Bash(uniq *)",
+      "Bash(tr *)",
+      "Bash(base64 *)",
+      "Bash(column *)",
+      "Bash(tar -t *)",
+      "Bash(unzip -l *)",
+      "Bash(git status)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git diff *)",
+      "Bash(git branch *)",
+      "Bash(git rev-parse *)",
+      "Bash(git ls-files *)",
+      "Bash(git blame *)",
+      "Bash(git remote -v)",
+      "Bash(ps *)",
+      "Bash(top *)",
+      "Bash(htop *)",
+      "Bash(uptime)",
+      "Bash(whoami)",
+      "Bash(id)",
+      "Bash(uname *)",
+      "Bash(node -v)",
+      "Bash(bun pm ls *)",
+      "Bash(bun info *)",
+      "Bash(python --version)",
+      "Bash(pip list)",
+      "Bash(go version)",
+      "Bash(rustc --version)",
+      "Bash(curl -I *)",
+      "Bash(dig *)",
+      "Bash(nslookup *)",
+      "Bash(ping *)",
+      "Bash(bun --version)",
+      "Bash(turbo run *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_response.filePath // .tool_input.file_path' | { read -r f; npx prettier --write --ignore-unknown \"$f\"; } 2>/dev/null || true",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
