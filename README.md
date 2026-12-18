@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD033 MD041 -->
+
 <p align="center">
   <img src="iKona/Assets.xcassets/AppIcon.appiconset/icon-128@2x.png" width="128" height="128" alt="iKona app icon">
 </p>
@@ -6,7 +8,7 @@
 
 <p align="center">
   <strong>A Dynamic Island for your Mac.</strong><br>
-  Skip a track. Check your Claude limits. See when your AirPods connect.
+  Your music, battery and lock screen, right at the notch.
 </p>
 
 <p align="center">
@@ -24,7 +26,7 @@
   <a href="#contributing">Contributing</a>
 </p>
 
-![Your notch has range: an illustration of Previous and Next feedback, Claude Code usage meters, and an AirPods connection notice](docs/images/hero.svg)
+![Your notch has range: illustrations of Next-track feedback beside the music island, a Charging notice and a lock icon in the notch](docs/images/hero.svg)
 
 ## What's in the island
 
