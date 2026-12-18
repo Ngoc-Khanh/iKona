@@ -17,7 +17,8 @@ in the `IKonaPresentation` String Catalog. The `IKonaReleaseChannel` Info.plist 
 
 The app's only network call is a GitHub Releases request through the `ReleaseSource` port, implemented
 by `GitHubReleaseSource`. It runs only when the user selects **Check for Updates** in Settings → About.
-The request uses no token and sends no app or user data.
+The request uses no token and sends no account or personal data. Like any `URLSession` request, it
+carries the default User-Agent, which includes the app name and build.
 
 The package is organized by layer, then by feature. Arrows below point from a module to its dependency:
 

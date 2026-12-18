@@ -61,6 +61,11 @@ version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/C
 build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Contents/Info.plist")
 channel=$(/usr/libexec/PlistBuddy -c 'Print :IKonaReleaseChannel' "$app/Contents/Info.plist" 2>/dev/null || echo "missing")
 
+tag="v$version"
+if [[ "$channel" == beta ]]; then
+    tag="$tag-beta"
+fi
+
 echo "==> Signing iKona $version ($build, channel $channel) with \"$IDENTITY_NAME\""
 mkdir -p "$DMG_ROOT"
 ditto "$app" "$DMG_ROOT/iKona.app"
@@ -98,3 +103,5 @@ rm -rf "$DMG_ROOT"
 echo
 echo "Done: $dmg"
 cat "$dmg.sha256"
+
+echo "==> Tag this release as $tag"
