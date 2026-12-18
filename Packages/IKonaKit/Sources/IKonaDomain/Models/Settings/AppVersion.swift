@@ -29,8 +29,10 @@ public struct AppVersion: Sendable, Hashable, Comparable, CustomStringConvertibl
         while values.count < 3 { values.append(0) }
         var prerelease: String?
         if parts.count == 2 {
-            guard !parts[1].isEmpty else { return nil }
-            prerelease = String(parts[1])
+            let identifier = parts[1]
+            let identifiers = identifier.split(separator: ".", omittingEmptySubsequences: false)
+            guard !identifiers.contains(where: \.isEmpty), identifier.allSatisfy(\.isASCIIVersionIdentifierCharacter) else { return nil }
+            prerelease = String(identifier)
         }
         self.init(major: values[0], minor: values[1], patch: values[2], prerelease: prerelease)
     }
@@ -57,15 +59,24 @@ public struct AppVersion: Sendable, Hashable, Comparable, CustomStringConvertibl
         }
     }
 
+    private static func numericIdentifierPrecedes(_ left: Substring, _ right: Substring) -> Bool {
+        let normalizedLeft = left.drop(while: { $0 == "0" })
+        let normalizedRight = right.drop(while: { $0 == "0" })
+        if normalizedLeft.count != normalizedRight.count {
+            return normalizedLeft.count < normalizedRight.count
+        }
+        return normalizedLeft.lexicographicallyPrecedes(normalizedRight)
+    }
+
     private static func prereleasePrecedes(_ left: String, _ right: String) -> Bool {
         let leftParts = left.split(separator: ".")
         let rightParts = right.split(separator: ".")
         for (leftPart, rightPart) in zip(leftParts, rightParts) where leftPart != rightPart {
-            switch (Int(leftPart), Int(rightPart)) {
-            case let (leftNumber?, rightNumber?): return leftNumber < rightNumber
-            case (_?, nil): return true
-            case (nil, _?): return false
-            case (nil, nil): return leftPart < rightPart
+            switch (leftPart.allSatisfy(\.isASCIIDigit), rightPart.allSatisfy(\.isASCIIDigit)) {
+            case (true, true): return numericIdentifierPrecedes(leftPart, rightPart)
+            case (true, false): return true
+            case (false, true): return false
+            case (false, false): return leftPart < rightPart
             }
         }
         return leftParts.count < rightParts.count
@@ -74,4 +85,7 @@ public struct AppVersion: Sendable, Hashable, Comparable, CustomStringConvertibl
 
 private extension Character {
     var isASCIIDigit: Bool { ("0"..."9").contains(self) }
+    var isASCIIVersionIdentifierCharacter: Bool {
+        isASCIIDigit || ("a"..."z").contains(self) || ("A"..."Z").contains(self) || self == "-" || self == "."
+    }
 }

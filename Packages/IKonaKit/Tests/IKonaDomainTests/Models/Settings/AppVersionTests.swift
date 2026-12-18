@@ -11,7 +11,7 @@ struct AppVersionTests {
         #expect(try #require(AppVersion(text)).description == expected)
     }
 
-    @Test("rejects text that is not a version", arguments: ["", "v", "1.x", "1.2.3.4", "1.0.0-", "-1.0.0", "latest"])
+    @Test("rejects text that is not a version", arguments: ["", "v", "1.x", "1.2.3.4", "1.0.0-", "1.0.0-beta..2", "1.0.0-beta.", "1.0.0-.beta", "1.0.0-beta_1", "-1.0.0", "latest"])
     func rejects(text: String) {
         #expect(AppVersion(text) == nil)
     }
@@ -19,7 +19,8 @@ struct AppVersionTests {
     @Test("orders by semver", arguments: [
         ("1.0.0", "1.0.1"), ("1.0.9", "1.1.0"), ("1.9.0", "2.0.0"),
         ("1.0.0-beta", "1.0.0"), ("1.0.0-alpha", "1.0.0-beta"), ("1.0.0-beta", "1.0.0-beta.2"),
-        ("1.0.0-beta.2", "1.0.0-beta.10"), ("1.0.0-1", "1.0.0-beta"), ("1.0.0", "1.0.1-beta"),
+        ("1.0.0-beta.2", "1.0.0-beta.10"), ("1.0.0-1", "1.0.0-beta"),
+        ("1.0.0-99999999999999999999", "1.0.0-100000000000000000000"), ("1.0.0", "1.0.1-beta"),
     ])
     func orders(lower: String, higher: String) throws {
         let low = try #require(AppVersion(lower))
