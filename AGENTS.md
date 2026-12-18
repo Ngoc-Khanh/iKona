@@ -22,6 +22,7 @@ Stack: Swift, SwiftUI, AppKit, Swift Concurrency, Swift Testing, Swift Package M
 | [docs/DESIGN.md](docs/DESIGN.md)             | **Authoritative** island visuals and checks     |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Module boundaries, data flow, risks             |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)   | Build, test, debug                              |
+| [CHANGELOG.md](CHANGELOG.md)                 | User-facing changes per version                 |
 
 ## Conventions — read before writing code
 
@@ -136,4 +137,7 @@ app target iKona = Composition Root (the only place that constructs implementati
 - Module, dependency or build-setting change → `docs/ARCHITECTURE.md`.
 - New feature folder or significant export → `Packages/IKonaKit/README.md`.
 - Build/test/debug change → `docs/DEVELOPMENT.md` and the _Commands_ section above.
+- Change a user would notice (feature, fix, permission, install step) → a line under `## [Unreleased]`
+  in `CHANGELOG.md`, written for users, not developers. A release renames that section to its version
+  and date, and its release notes reuse those lines.
 - Agent rules go into `AGENTS.md` only, never `CLAUDE.md`.

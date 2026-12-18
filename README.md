@@ -56,8 +56,9 @@
 
 Runs on Apple Silicon with macOS 27.2 or later.
 
-The first public release, **1.0.0**, is in progress. No download yet. The install guide is ready in
-[English](docs/INSTALL.md) and [Tiếng Việt](docs/INSTALL.vi.md).
+**1.0.0 is in beta.** Download the DMG from [Releases](https://github.com/Ngoc-Khanh/iKona/releases), then
+follow the install guide in [English](docs/INSTALL.md) or [Tiếng Việt](docs/INSTALL.vi.md). What changed
+in each version is in the [changelog](CHANGELOG.md).
 
 ## Support iKona
 
