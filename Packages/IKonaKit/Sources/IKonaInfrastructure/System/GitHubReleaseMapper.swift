@@ -5,7 +5,7 @@ import IKonaDomain
 nonisolated struct GitHubReleaseMapper: Sendable {
     nonisolated private struct Release: Decodable {
         let tagName: String
-        let htmlURL: URL
+        let htmlURL: String
         let draft: Bool
         let prerelease: Bool
         let assets: [Asset]
@@ -17,7 +17,7 @@ nonisolated struct GitHubReleaseMapper: Sendable {
 
     nonisolated private struct Asset: Decodable {
         let name: String
-        let downloadURL: URL
+        let downloadURL: String
 
         enum CodingKeys: String, CodingKey {
             case name, downloadURL = "browser_download_url"
@@ -33,13 +33,21 @@ nonisolated struct GitHubReleaseMapper: Sendable {
             throw UpdateCheckError.invalidResponse
         }
         return decoded.compactMap { release in
-            guard !release.draft, let version = AppVersion(release.tagName) else { return nil }
+            guard !release.draft, let version = AppVersion(release.tagName),
+                  let pageURL = githubURL(from: release.htmlURL) else { return nil }
+            let diskImage = release.assets.first { $0.name.lowercased().hasSuffix(".dmg") }
             return AppRelease(
                 version: version,
                 isPrerelease: release.prerelease,
-                pageURL: release.htmlURL,
-                downloadURL: release.assets.first { $0.name.hasSuffix(".dmg") }?.downloadURL
+                pageURL: pageURL,
+                downloadURL: diskImage.flatMap { githubURL(from: $0.downloadURL) }
             )
         }
+    }
+
+    private func githubURL(from value: String) -> URL? {
+        guard let url = URL(string: value), url.scheme?.lowercased() == "https",
+              url.host(percentEncoded: true)?.lowercased() == "github.com" else { return nil }
+        return url
     }
 }
