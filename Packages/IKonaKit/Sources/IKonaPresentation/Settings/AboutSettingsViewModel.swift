@@ -63,10 +63,15 @@ public final class AboutSettingsViewModel {
         }
     }
 
-    public func copyVersion() async {
+    /// The version and build as copied to the pasteboard.
+    public var versionText: String {
         let channel = info.channel == .beta ? " beta" : ""
+        return "iKona \(info.version) (\(info.build))\(channel)"
+    }
+
+    public func copyVersion() async {
         do {
-            try await copyTextUseCase.execute(CopyTextCommand(text: "iKona \(info.version) (\(info.build))\(channel)"))
+            try await copyTextUseCase.execute(CopyTextCommand(text: versionText))
             didCopy = true
         } catch {
             Self.logger.error("Copying the version failed: \(String(describing: error), privacy: .public)")

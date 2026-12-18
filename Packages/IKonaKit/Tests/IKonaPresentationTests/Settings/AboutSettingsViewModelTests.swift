@@ -85,6 +85,14 @@ struct AboutSettingsViewModelTests {
         #expect(viewModel.updateState == .idle)
     }
 
+    @Test("version text adds the beta suffix only for beta builds")
+    func versionText() {
+        let (beta, _) = makeViewModel(result: .success(.upToDate), channel: .beta)
+        let (stable, _) = makeViewModel(result: .success(.upToDate), channel: .stable)
+        #expect(beta.versionText == "iKona 1.0.0 (7) beta")
+        #expect(stable.versionText == "iKona 1.0.0 (7)")
+    }
+
     @Test("copy puts the version and build on the pasteboard")
     func copy() async {
         let spy = SpyCopyTextUseCase()
