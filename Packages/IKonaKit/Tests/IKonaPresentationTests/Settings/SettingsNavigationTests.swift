@@ -10,6 +10,7 @@ struct SettingsNavigationTests {
     }
 
     private let panes = [
+        pane("about", .about),
         pane("music", .activities),
         pane("sound", .systemKeys),
         pane("general", .general),
@@ -20,8 +21,8 @@ struct SettingsNavigationTests {
     @Test("panes are grouped in group order, keeping their order inside a group")
     func groups() {
         let sections = SettingsNavigation.sections(of: panes)
-        #expect(sections.map(\.group) == [.general, .activities, .systemKeys])
-        #expect(sections.map { $0.panes.map(\.id) } == [["general", "island"], ["music", "battery"], ["sound"]])
+        #expect(sections.map(\.group) == [.general, .activities, .systemKeys, .about])
+        #expect(sections.map { $0.panes.map(\.id) } == [["general", "island"], ["music", "battery"], ["sound"], ["about"]])
     }
 
     @Test("a group without panes is left out")

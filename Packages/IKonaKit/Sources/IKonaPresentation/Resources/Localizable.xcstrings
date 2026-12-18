@@ -97,6 +97,22 @@
         }
       }
     },
+    "About" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giới thiệu"
+          }
+        }
+      }
+    },
     "Accessibility access" : {
       "localizations" : {
         "en" : {
@@ -261,6 +277,22 @@
         }
       }
     },
+    "Beta" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beta"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beta"
+          }
+        }
+      }
+    },
     "Brightness on the island when you press the brightness keys." : {
       "localizations" : {
         "en" : {
@@ -273,6 +305,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hiện độ sáng trên island khi bấm phím độ sáng."
+          }
+        }
+      }
+    },
+    "Build %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản dựng %@"
           }
         }
       }
@@ -293,6 +341,22 @@
         }
       }
     },
+    "Changelog" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changelog"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhật ký thay đổi"
+          }
+        }
+      }
+    },
     "Charging" : {
       "localizations" : {
         "en" : {
@@ -309,6 +373,38 @@
         }
       }
     },
+    "Check for Updates" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check for Updates"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm tra cập nhật"
+          }
+        }
+      }
+    },
+    "Checking…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang kiểm tra…"
+          }
+        }
+      }
+    },
     "Classic" : {
       "localizations" : {
         "en" : {
@@ -321,6 +417,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cổ điển"
+          }
+        }
+      }
+    },
+    "Clawd mascot © Anthropic. iKona is not affiliated with Anthropic." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clawd mascot © Anthropic. iKona is not affiliated with Anthropic."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linh vật Clawd © Anthropic. iKona không liên kết với Anthropic."
           }
         }
       }
@@ -351,6 +463,22 @@
         }
       }
     },
+    "Code under the GPL v3 license. The iKona name and icons follow the trademark policy." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code under the GPL v3 license. The iKona name and icons follow the trademark policy."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã nguồn theo giấy phép GPL v3. Tên và biểu tượng iKona theo chính sách thương hiệu."
+          }
+        }
+      }
+    },
     "Coming in a future update." : {
       "localizations" : {
         "en" : {
@@ -367,12 +495,60 @@
         }
       }
     },
+    "Copied" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã sao chép"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sao chép"
+          }
+        }
+      }
+    },
     "Couldn't change the login item." : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không thể thay đổi mục đăng nhập."
+          }
+        }
+      }
+    },
+    "Couldn't check. Check your connection and try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't check. Check your connection and try again."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không kiểm tra được. Kiểm tra kết nối mạng rồi thử lại."
           }
         }
       }
@@ -435,6 +611,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Màn hình"
+          }
+        }
+      }
+    },
+    "Download" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tải về"
           }
         }
       }
@@ -639,6 +831,22 @@
         }
       }
     },
+    "Install guide" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install guide"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hướng dẫn cài đặt"
+          }
+        }
+      }
+    },
     "Island" : {
       "localizations" : {
         "vi" : {
@@ -729,6 +937,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nguồn điện thấp"
+          }
+        }
+      }
+    },
+    "Made by %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Made by %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tạo bởi %@"
           }
         }
       }
@@ -1135,6 +1359,22 @@
         }
       }
     },
+    "Report a Bug" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report a Bug"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Báo lỗi"
+          }
+        }
+      }
+    },
     "Rest the pointer on the artwork of the compact island to see the track. A new track shows itself for the chosen duration." : {
       "localizations" : {
         "en" : {
@@ -1332,6 +1572,22 @@
         }
       }
     },
+    "Source code on GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source code on GitHub"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã nguồn trên GitHub"
+          }
+        }
+      }
+    },
     "Startup and language." : {
       "localizations" : {
         "en" : {
@@ -1344,6 +1600,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Khởi động và ngôn ngữ."
+          }
+        }
+      }
+    },
+    "Support on Ko-fi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support on Ko-fi"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ủng hộ trên Ko-fi"
           }
         }
       }
@@ -1464,6 +1736,38 @@
         }
       }
     },
+    "Version %@ is available." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@ is available."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có phiên bản %@."
+          }
+        }
+      }
+    },
+    "Version, updates and information about iKona." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version, updates and information about iKona."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản, cập nhật và thông tin về iKona."
+          }
+        }
+      }
+    },
     "Volume" : {
       "localizations" : {
         "en" : {
@@ -1512,6 +1816,22 @@
         }
       }
     },
+    "What's New" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's New"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem có gì mới"
+          }
+        }
+      }
+    },
     "When the track changes" : {
       "localizations" : {
         "en" : {
@@ -1528,6 +1848,22 @@
         }
       }
     },
+    "You're on the latest version." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're on the latest version."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đang dùng bản mới nhất."
+          }
+        }
+      }
+    },
     "Your Claude Code session and weekly limits at a glance." : {
       "localizations" : {
         "en" : {
@@ -1540,6 +1876,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xem nhanh giới hạn phiên và tuần của Claude Code."
+          }
+        }
+      }
+    },
+    "iKona connects to GitHub only when you check." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iKona connects to GitHub only when you check."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iKona chỉ kết nối GitHub khi bạn bấm kiểm tra."
+          }
+        }
+      }
+    },
+    "iKona is free and open source. If you find it useful, you can buy me a coffee." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iKona is free and open source. If you find it useful, you can buy me a coffee."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iKona miễn phí và mã nguồn mở. Nếu thấy hữu ích, bạn có thể mời mình một ly cà phê."
           }
         }
       }

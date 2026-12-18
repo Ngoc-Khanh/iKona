@@ -118,3 +118,20 @@ actor SpyRelaunchAppUseCase: RelaunchAppUseCase {
         if fails { throw AppSettingsError.relaunchFailed }
     }
 }
+
+actor StubCheckForUpdatesUseCase: CheckForUpdatesUseCase {
+    private let result: Result<CheckForUpdatesResult, UpdateCheckError>
+    private(set) var commands: [CheckForUpdatesCommand] = []
+
+    init(result: Result<CheckForUpdatesResult, UpdateCheckError>) { self.result = result }
+
+    func execute(_ command: CheckForUpdatesCommand) async throws -> CheckForUpdatesResult {
+        commands.append(command)
+        return try result.get()
+    }
+}
+
+actor SpyCopyTextUseCase: CopyTextUseCase {
+    private(set) var texts: [String] = []
+    func execute(_ command: CopyTextCommand) async throws { texts.append(command.text) }
+}

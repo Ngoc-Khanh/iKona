@@ -35,5 +35,8 @@ struct LocalizationTests {
         #expect(String(localized: "Activities", bundle: bundle) == "Hoạt động")
         #expect(String(localized: "System Keys", bundle: bundle) == "Phím hệ thống")
         #expect(String(localized: "Startup and language.", bundle: bundle) == "Khởi động và ngôn ngữ.")
+        #expect(String(localized: "About", bundle: bundle) == "Giới thiệu")
+        #expect(String(localized: "Check for Updates", bundle: bundle) == "Kiểm tra cập nhật")
+        #expect(String(localized: "Version \("1.1.0") is available.", bundle: bundle) == "Có phiên bản 1.1.0.")
     }
 }
