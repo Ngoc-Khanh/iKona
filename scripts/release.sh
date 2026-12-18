@@ -6,8 +6,8 @@
 #   iKona-<version>.dmg.sha256   checksum to publish next to the DMG
 #   iKona-<version>.xcarchive    archive with the dSYMs, kept for symbolicating crash reports
 #
-# The identity comes from scripts/create-signing-identity.sh. The app is not notarized: on first launch
-# users must allow it in System Settings → Privacy & Security (see docs/INSTALL.md).
+# The identity comes from scripts/create-signing-identity.sh. The app is not notarized: before the first
+# launch of each version, users remove the quarantine mark with one Terminal command (see docs/INSTALL.md).
 #
 # Usage: scripts/release.sh
 # Environment: IKONA_SIGNING_DIR overrides ~/.ikona/signing.
