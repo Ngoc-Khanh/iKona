@@ -59,7 +59,7 @@ actor SpyPasteboard: Pasteboard {
     func copy(_ text: String) { copiedTexts.append(text) }
 }
 
-func release(_ tag: String, prerelease: Bool = false) -> AppRelease {
+func makeRelease(_ tag: String, prerelease: Bool = false) -> AppRelease {
     let url = URL(string: "https://example.com/\(tag)")!
     return AppRelease(version: AppVersion(tag)!, isPrerelease: prerelease, pageURL: url, downloadURL: nil)
 }

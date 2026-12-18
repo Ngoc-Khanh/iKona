@@ -14,8 +14,8 @@ struct AboutSettingsViewModelTests {
         result: Result<CheckForUpdatesResult, UpdateCheckError>, version: String = "1.0.0",
         channel: ReleaseChannel = .beta, offersDownload: Bool = true,
         copy: SpyCopyTextUseCase = SpyCopyTextUseCase()
-    ) -> (AboutSettingsViewModel, StubCheckForUpdatesUseCase) {
-        let check = StubCheckForUpdatesUseCase(result: result)
+    ) -> (AboutSettingsViewModel, SpyCheckForUpdatesUseCase) {
+        let check = SpyCheckForUpdatesUseCase(result: result)
         let info = AboutInfo(version: version, build: "7", channel: channel, support: .donate, offersDownload: offersDownload)
         return (AboutSettingsViewModel(info: info, checkForUpdatesUseCase: check, copyTextUseCase: copy), check)
     }
@@ -34,6 +34,23 @@ struct AboutSettingsViewModelTests {
         let (viewModel, check) = makeViewModel(result: .success(.upToDate), channel: .stable)
         await viewModel.checkForUpdates()
         #expect(await check.commands == [CheckForUpdatesCommand(currentVersion: AppVersion("1.0.0")!, channel: .stable)])
+        #expect(viewModel.updateState == .upToDate)
+    }
+
+    @Test("a second update check is ignored while the first is in flight")
+    func overlappingChecks() async throws {
+        let (viewModel, check) = makeViewModel(result: .success(.upToDate))
+        var gate = await check.suspendNextCall().makeAsyncIterator()
+        let first = Task { await viewModel.checkForUpdates() }
+        let resume = try #require(await gate.next())
+
+        #expect(viewModel.updateState == .checking)
+        await viewModel.checkForUpdates()
+        #expect(await check.commands.count == 1)
+        #expect(viewModel.updateState == .checking)
+
+        resume.resume()
+        await first.value
         #expect(viewModel.updateState == .upToDate)
     }
 

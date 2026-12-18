@@ -119,14 +119,29 @@ actor SpyRelaunchAppUseCase: RelaunchAppUseCase {
     }
 }
 
-actor StubCheckForUpdatesUseCase: CheckForUpdatesUseCase {
+actor SpyCheckForUpdatesUseCase: CheckForUpdatesUseCase {
     private let result: Result<CheckForUpdatesResult, UpdateCheckError>
     private(set) var commands: [CheckForUpdatesCommand] = []
 
+    private var nextCallGate: AsyncStream<CheckedContinuation<Void, Never>>.Continuation?
+
     init(result: Result<CheckForUpdatesResult, UpdateCheckError>) { self.result = result }
+
+    func suspendNextCall() -> AsyncStream<CheckedContinuation<Void, Never>> {
+        let (stream, continuation) = AsyncStream<CheckedContinuation<Void, Never>>.makeStream()
+        nextCallGate = continuation
+        return stream
+    }
 
     func execute(_ command: CheckForUpdatesCommand) async throws -> CheckForUpdatesResult {
         commands.append(command)
+        if let gate = nextCallGate {
+            nextCallGate = nil
+            await withCheckedContinuation { resumeCheck in
+                gate.yield(resumeCheck)
+                gate.finish()
+            }
+        }
         return try result.get()
     }
 }
