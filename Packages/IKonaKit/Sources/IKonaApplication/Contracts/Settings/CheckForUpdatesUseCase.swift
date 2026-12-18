@@ -16,5 +16,5 @@ public enum CheckForUpdatesResult: Sendable, Equatable {
 }
 
 /// Asks the release list whether a newer iKona than the running one is out on the build's channel.
-/// Throws `UpdateCheckError`.
+/// Throws `UpdateCheckError`, or `CancellationError` when the calling task is cancelled.
 public protocol CheckForUpdatesUseCase: UseCase<CheckForUpdatesCommand, CheckForUpdatesResult> {}

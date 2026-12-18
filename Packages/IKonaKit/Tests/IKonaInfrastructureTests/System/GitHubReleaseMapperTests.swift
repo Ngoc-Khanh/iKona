@@ -38,7 +38,10 @@ struct GitHubReleaseMapperTests {
 
     @Test("a release without a DMG has no download")
     func noDMG() throws {
-        #expect(try mapper.releases(from: json(entry(tag: "v1.0.0"))).first?.downloadURL == nil)
+        let releases = try mapper.releases(from: json(entry(tag: "v1.0.0")))
+        #expect(releases.count == 1)
+        #expect(releases.first?.version == AppVersion("1.0.0"))
+        #expect(releases.first?.downloadURL == nil)
     }
 
     @Test("malformed data is an invalid response")
