@@ -11,7 +11,7 @@ struct AppVersionTests {
         #expect(try #require(AppVersion(text)).description == expected)
     }
 
-    @Test("rejects text that is not a version", arguments: ["", "v", "1.x", "1.2.3.4", "1.0.0-", "1.0.0-beta..2", "1.0.0-beta.", "1.0.0-.beta", "1.0.0-beta_1", "-1.0.0", "latest"])
+    @Test("rejects text that is not a version", arguments: ["", "v", "1.x", "1.2.3.4", "1.0.0-", "1.0.0-beta..2", "1.0.0-beta.", "1.0.0-.beta", "1.0.0-beta_1", "1.0.0-beta.01", "1.0.0-00", "-1.0.0", "latest"])
     func rejects(text: String) {
         #expect(AppVersion(text) == nil)
     }

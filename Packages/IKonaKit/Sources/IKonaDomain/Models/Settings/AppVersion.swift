@@ -31,7 +31,8 @@ public struct AppVersion: Sendable, Hashable, Comparable, CustomStringConvertibl
         if parts.count == 2 {
             let identifier = parts[1]
             let identifiers = identifier.split(separator: ".", omittingEmptySubsequences: false)
-            guard !identifiers.contains(where: \.isEmpty), identifier.allSatisfy(\.isASCIIVersionIdentifierCharacter) else { return nil }
+            guard !identifiers.contains(where: \.isEmpty), identifier.allSatisfy(\.isASCIIVersionIdentifierCharacter),
+                  !identifiers.contains(where: \.hasNumericLeadingZero) else { return nil }
             prerelease = String(identifier)
         }
         self.init(major: values[0], minor: values[1], patch: values[2], prerelease: prerelease)
@@ -60,12 +61,10 @@ public struct AppVersion: Sendable, Hashable, Comparable, CustomStringConvertibl
     }
 
     private static func numericIdentifierPrecedes(_ left: Substring, _ right: Substring) -> Bool {
-        let normalizedLeft = left.drop(while: { $0 == "0" })
-        let normalizedRight = right.drop(while: { $0 == "0" })
-        if normalizedLeft.count != normalizedRight.count {
-            return normalizedLeft.count < normalizedRight.count
+        if left.count != right.count {
+            return left.count < right.count
         }
-        return normalizedLeft.lexicographicallyPrecedes(normalizedRight)
+        return left.lexicographicallyPrecedes(right)
     }
 
     private static func prereleasePrecedes(_ left: String, _ right: String) -> Bool {
@@ -80,6 +79,12 @@ public struct AppVersion: Sendable, Hashable, Comparable, CustomStringConvertibl
             }
         }
         return leftParts.count < rightParts.count
+    }
+}
+
+private extension Substring {
+    var hasNumericLeadingZero: Bool {
+        allSatisfy(\.isASCIIDigit) && count > 1 && first == "0"
     }
 }
 
