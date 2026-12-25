@@ -43,4 +43,4 @@ first launch ([install guide](docs/INSTALL.md)).
   Vietnamese.
 
 [Unreleased]: https://github.com/Ngoc-Khanh/iKona/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/Ngoc-Khanh/iKona/releases/tag/v1.0.0
+[1.0.0]: https://github.com/Ngoc-Khanh/iKona/releases/tag/1.0.0
