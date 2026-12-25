@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# The workflow only reads the code; it never writes to the repository.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test
+    # macOS runner minutes are free only for public repositories, so a private copy skips the job.
+    # A skipped job still satisfies a required status check.
+    if: ${{ !github.event.repository.private }}
+    # The project uses the Xcode 27 project format (project.xcproj) and targets macOS 27.2,
+    # so it needs the xcode-27 image and Xcode 27.2 (the image default is older).
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Package tests
+        run: swift test --package-path Packages/IKonaKit
+
+      - name: Build app
+        run: >
+          xcodebuild -project iKona.xcodeproj -scheme iKona -destination 'platform=macOS'
+          -derivedDataPath build CODE_SIGNING_ALLOWED=NO build

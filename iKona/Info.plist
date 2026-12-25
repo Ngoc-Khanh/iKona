@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>IKonaReleaseChannel</key>
+	<string>$(IKONA_RELEASE_CHANNEL)</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>iKona follows the sound of the playing app to move Music's waveform. Nothing is recorded or sent.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>iKona shows your calendar's events on the island. Nothing is sent.</string>
+</dict>
+</plist>

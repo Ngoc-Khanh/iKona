@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode – user-specific data
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# Xcode – build output
+build/
+DerivedData/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcarchive
+
+# Xcode – results
+*.xcresult
+
+# Code coverage
+*.profraw
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Editors / tooling
+.vscode/
+.idea/
+*.swp
+*~
+.claude/settings.local.json
+/.claude/worktrees/
+
+# Local recordings at the repository root
+/*.mp4
+/Screen Recording *.mov
